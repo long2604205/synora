@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="103 115 1053 1053">
+<title>Synora</title>
+<defs>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="205" y1="1125" x2="1123" y2="208">
+<stop stop-color="#ff7937"/><stop offset=".18" stop-color="#ff526f"/><stop offset=".37" stop-color="#ff0fbc"/><stop offset=".55" stop-color="#f500e6"/><stop offset=".78" stop-color="#bc00ff"/><stop offset="1" stop-color="#6410ff"/>
+</linearGradient>
+<linearGradient id="prompt" gradientUnits="userSpaceOnUse" x1="231" y1="0" x2="415" y2="0">
+<stop stop-color="#ff8051"/><stop offset=".4" stop-color="#ff427d"/><stop offset="1" stop-color="#ee00ef"/>
+</linearGradient>
+</defs>
+<rect x="169" y="183" width="954" height="950" rx="125" fill="url(#back)"/>
+<rect x="136" y="150" width="954" height="950" rx="125" fill="#15181c"/>
+<path fill="#fff" d="M601 491H516.5C513 462 490 446 456 446C421 446 400.5 463 400.5 487C400.5 513 424 522 477 538C563 562 602 592 602 648C602 723 542 770 452 770C363 770 305 724 303 641H387.5C389 678 414 696.5 453 696.5C490 696.5 511 680 511 654C511 630 488 623 439 607C354 580 315 549 315 490C315 423 374 380 458 380C540 380 598 422 601 491Z"/>
+<path fill="#fff" d="M601 389H694.5L776 536L856.5 389H949L818 621.5V761H733.5V621.5Z"/>
+<path fill="url(#prompt)" d="M231 889.5L307 930V951L231 991.5V967L280.5 941L231 914.5ZM318 973H415V997H318Z"/>
+</svg>

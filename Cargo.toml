@@ -1,0 +1,56 @@
+[package]
+name = "synora"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.94"
+
+[dependencies]
+gpui = "=0.2.2"
+gpui-component = { version = "=0.5.1", features = ["tree-sitter-languages"] }
+portable-pty = "0.9"
+vt100 = "=0.16.2"
+serde = { version="1", features=["derive"] }
+serde_json = "1"
+anyhow = "1"
+async-channel = "2"
+sha2 = "0.10"
+
+russh = { version = "=0.65.4", default-features = false, features = ["ring","rsa"] }
+russh-sftp = "2.1"
+tokio = {version="1", features=["rt-multi-thread","macros","time","sync","net","io-util"]}
+sysinfo = {version="0.37",default-features=false,features=["system","disk","network"]}
+zeroize = "1"
+image = "=0.25.6"
+resvg = {version = "=0.45.1", default-features=false, features=["text","raster-images"]}
+encoding_rs="0.8"
+flate2="1"
+quick-xml="0.37"
+
+[build-dependencies]
+chrono = "0.4"
+sha2 = "0.10"
+
+[patch.crates-io]
+vt100 = { path = "vendor/vt100" }
+xattr = { path = "vendor/xattr" }
+gpui = { path = "vendor/gpui" }
+
+[profile.release]
+strip = true
+opt-level = 2
+incremental = false
+[profile.release.package.windows]
+opt-level = 0
+[profile.dev]
+debug = 0
+
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "3.0.5"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+windows-sys = {version="=0.61.2", features=["Win32_Foundation","Win32_Media_Multimedia","Win32_System_LibraryLoader","Win32_UI_WindowsAndMessaging"]}
+windows = {version="=0.61.3", features=["Data_Pdf","Storage_Streams","Win32_System_WinRT"]}

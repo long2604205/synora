@@ -1,0 +1,209 @@
+SYNORA 0.4.0    /    WINDOWS x64 PORTABLE
+======================================
+
+Khởi động
+---------
+
+Giải nén cả thư mục, ví dụ vào D:\Tools\Synora. Chạy Synora.exe.
+Chọn thư mục có quyền ghi để lưu cấu hình. Bản portable đã nhúng font và
+shader, không cần cài Rust. File EXE chưa được ký số.
+
+Mục tiêu là Windows 10 22H2 hoặc Windows 11 x64 có Direct3D 11, ConPTY và
+Windows PowerShell. Chỉ cần cài WSL cùng một distro nếu muốn dùng WSL.
+Nếu app gặp lỗi khởi động, xem data\startup-error.log nếu có.
+
+Nâng cấp từ bản cũ
+------------------
+
+Thoát bản cũ, giải nén bản mới vào thư mục riêng. Sao chép thư mục data
+của bản cũ sang cạnh Synora.exe mới để giữ cấu hình SSH và fingerprint đã
+xác minh. Sao lưu data trước khi chạy. Đường dẫn root cũ được bỏ qua.
+Các cấu hình Local và WSL cũ không hiện thành dòng trùng.
+
+Cửa sổ và session
+-----------------
+
+• Kéo vùng trống bên phải Help trên thanh tiêu đề để di chuyển. Nhấp đúp
+  vùng đó để phóng to hoặc khôi phục. Kéo cạnh hay góc khi cửa sổ đang ở
+  kích thước thường. Ba nút bên phải dùng để thu nhỏ, phóng to hoặc khôi
+  phục và đóng. Alt+F4 cũng đóng cửa sổ.
+• Kéo vạch giữa sidebar và vùng làm việc để đổi chiều rộng. Kéo vạch giữa
+  Sessions và Files để đổi chiều cao. Mở menu rồi rê qua các tiêu đề khác
+  hoặc dùng phím mũi tên. Enter chọn lệnh, Esc đóng menu.
+• Khởi động hoặc đóng tab cuối đều để trống workspace. Bấm một lần chỉ chọn
+  dòng ở Sessions. Nhấp đúp mở kết nối hoặc trở về tab đang chạy. Nếu kết
+  nối đã ngắt, nhấp đúp để thử lại. Editor chưa lưu vẫn được giữ khi kết nối
+  lại cùng cấu hình. Mỗi session đang chạy có cây tệp và các editor riêng.
+• Windows mở PowerShell tại thư mục tài khoản. Nhấp đúp trực tiếp vào tên
+  distro để mở WSL. Synora quét wsl.exe --list --quiet khi khởi động.
+  Bấm F5 hoặc biểu tượng làm mới ở Sessions để quét lại. Nếu danh sách
+  dài, cuộn chuột trong Sessions để xem tất cả.
+• WSL bắt đầu ở / của distro. Đường dẫn hiển thị và sao chép có dạng
+  \\wsl.localhost\Ubuntu-24.04. Ô đường dẫn nhận /home/dev hoặc
+  \\wsl.localhost\Ubuntu-24.04\home\dev cho cùng distro.
+• SSH mở cây ở / mà tài khoản SFTP truy cập được. Terminal SSH vẫn dùng
+  thư mục đăng nhập do máy chủ đặt. Không cần khai báo thư mục ban đầu.
+
+Menu chuột phải
+---------------
+
+• Nhấp phải lên session hoặc tab terminal để mở, chuyển tới terminal đang
+  chạy, đóng session hoặc sao chép địa chỉ. Với SSH đã lưu, có thể sửa, tạo
+  bản sao hoặc gỡ cấu hình. Duplicate mở biểu mẫu mới để đổi tên trước khi lưu.
+• Khi chưa mở tab, bộ chọn session trên toolbar được ẩn. Menu Session trên
+  thanh chính luôn mở được. Các lệnh cần kết nối như Close Session sẽ mờ
+  khi chưa có tab. New SSH Session và Show Sessions vẫn dùng được.
+• Nhấp phải lên tệp để mở trong editor, mở thư mục chứa nó, tải xuống, sao
+  chép tên hoặc đường dẫn, đổi tên hay xóa. Nhấp phải lên thư mục để mở,
+  thu gọn, đặt làm gốc cây, tạo tệp hoặc thư mục con và tải tệp lên đúng chỗ.
+• Khi đổi tên hoặc xóa, hãy đóng các tab editor của tệp hoặc thư mục đó trước.
+  Delete cần xác nhận và xóa trực tiếp, không qua thùng rác. Ứng dụng chỉ
+  xóa từng tệp hoặc thư mục rỗng. Không xóa đệ quy.
+• Nhấp phải lên vùng trống của cây hoặc thanh tiêu đề Files để làm mới,
+  tạo tệp, sao chép đường dẫn gốc, bật tệp ẩn và mở hoặc thu gọn cả cây.
+
+Mở rộng cây thư mục
+-------------------
+
+Hai nút Expand All và Collapse All nằm cạnh nhau trên thanh Files. Có thể
+dùng View hoặc nhấp phải vào một thư mục rồi chọn Expand All Under Folder.
+Nút mở rộng chuyển thành Stop trong lúc đọc dữ liệu. Cây lớn tạm dừng
+sau mỗi đợt 96 thư mục hoặc khi đã gặp ít nhất 5.000 mục. Bấm Continue
+để đọc tiếp. Collapse All cũng dừng các yêu cầu mới.
+
+Khi mở rộng từ /, Synora bỏ qua /dev, /sys, /proc, /run và /mnt để tránh
+quét thiết bị hoặc toàn bộ ổ Windows. Có thể mở từng nhánh này riêng.
+Các mục ẩn phụ thuộc vào Show Hidden Files. Liên kết tượng trưng được
+xem như nút lá. Cây hiển thị tối đa 70 cấp tính từ gốc đang xem.
+
+Kết nối SSH
+-----------
+
+1. Bấm New SSH session hoặc Ctrl+Shift+N.
+2. Điền Name, Host, Port và Username. Host là IP hoặc tên máy, không kèm ssh://.
+3. Đăng nhập bằng mật khẩu thì để trống Private key. Nếu dùng khóa, nhập
+   đường dẫn đầy đủ tới private key trên Windows, ví dụ D:\Keys\id_ed25519.
+4. Bấm Save. Nhấp đúp vào dòng vừa lưu trong Sessions để mở phần xác thực.
+5. Nhập mật khẩu hoặc passphrase của key. Để trống nếu key không mã hóa.
+   Nếu bỏ trống cả key và mật khẩu, app thử .ssh\id_ed25519 của tài khoản.
+   Bấm Connect hoặc Enter.
+6. Lần đầu kết nối, đối chiếu fingerprint SHA256 với quản trị viên qua kênh
+   độc lập. Chỉ bấm Trust & connect khi khớp. App từ chối nếu khóa thay đổi.
+   Khi máy chủ thay khóa, xác minh khóa mới trước khi cập nhật mục tương ứng
+   trong hosts của data\sessions.json khi app đã đóng.
+
+Bấm bút chì cạnh session để sửa hoặc xóa cấu hình. App lưu tên, host, port,
+username, đường dẫn khóa và fingerprint trong data\sessions.json. Mật khẩu,
+passphrase và nội dung private key không được lưu trong profile.
+Không chia sẻ thư mục data hoặc khóa cá nhân. Dữ liệu đã lưu chỉ là cấu hình
+kết nối. Tiến trình terminal sẽ kết thúc khi đóng ứng dụng.
+
+Tệp và trình soạn thảo
+----------------------
+
+• Bấm tên thư mục để bung cây, bấm tệp để mở. Bấm ô đường dẫn để chuyển
+  thư mục gốc. Biểu tượng mắt ẩn hoặc hiện dotfile. Dùng Refresh sau khi
+  thay đổi tệp từ terminal. Lệnh cd và cây tệp hoạt động độc lập.
+• Thanh trên cây có nút tạo tệp, tạo thư mục, làm mới, mở rộng và thu gọn.
+  Upload đưa tệp vào thư mục đã chọn. Download dùng tệp đang chọn.
+  App từ chối ghi đè khi upload hoặc download. Chọn tên mới nếu tệp đã có.
+• Editor nhận diện nội dung, kể cả tệp không có đuôi. Hỗ trợ UTF-8 có hoặc
+  không có BOM, UTF-16 LE/BE có BOM và một số văn bản Windows-1252.
+  Khi lưu, app giữ mã hóa đã nhận và CRLF nếu cả tệp dùng CRLF. Nếu văn bản
+  mới không thể lưu bằng mã hóa gốc, app sẽ báo lỗi. Kiểm tra dấu tiếng Việt
+  trước khi sửa các tệp cũ. Mã hóa tự nhận diện có thể sai với tệp đặc biệt.
+• Sửa văn bản đến 8 MiB. Tệp có dòng dài hơn 200.000 byte hoặc vượt ngưỡng
+  sửa sẽ mở trong chế độ đọc. Trình xem lấy tối đa 64 MiB đầu, tối đa
+  750.000 dòng hiển thị cho log. Upload và Download giới hạn 64 MiB mỗi tệp.
+• Xem PNG, JPEG, WebP, BMP, TIFF, ICO, GIF và SVG. Bấm Source để sửa mã
+  SVG và Preview để xem lại sau khi lưu. Ảnh SVG không tải tham chiếu ngoài.
+  GIF có giới hạn số khung. Ảnh lớn được thu nhỏ hoặc mở dưới dạng hex.
+• PDF dùng trình đọc của Windows, có nút chuyển trang. Nếu không đọc được
+  nội dung, có thể chọn Open in default app. ZIP hiện danh sách tối đa 20.000
+  mục mà không giải nén. DOCX, PPTX, XLSX và ODF hỗ trợ trích một phần văn
+  bản XML. Bản xem nhanh không giữ bố cục, công thức hay định dạng bảng.
+• Với âm thanh và video, bấm Play in Synora để thử phát với codec Windows.
+  Có thể mở trong ứng dụng mặc định nếu codec không hỗ trợ định dạng này.
+  Chuyển sang tab khác sẽ đóng trình phát. Với tệp SSH/WSL tối đa 64 MiB,
+  Open local copy tạo một bản trong data\previews. Bản sao mở ngoài vẫn
+  nằm ở đó sau khi đóng. Xóa khi không còn dùng, đặc biệt với dữ liệu riêng tư.
+  Chỉnh sửa bản sao không ghi ngược lên máy chủ. Chỉ mở ngoài tệp tin cậy.
+• Dữ liệu nhị phân và định dạng khác có thể xem dạng hex và ASCII chỉ đọc.
+  Trình xem không chạy tệp thực thi. Tệp thiết bị và pipe không được hỗ trợ.
+• Chấm vàng trên tab báo thay đổi chưa lưu. Ctrl+S kiểm tra lại nội dung
+  trước khi thay tệp. Nếu có xung đột, sao chép phần sửa, mở lại tệp mới
+  rồi hợp nhất thủ công. Lưu bằng thay tệp tạm có thể đổi inode, hard link
+  hoặc metadata mở rộng. Sao lưu tệp quan trọng trước khi chỉnh sửa.
+• Với máy chủ Linux, duyệt cây và đọc tệp qua SFTP. Lưu từ editor cần quyền
+  chạy sh cùng các lệnh stat, mktemp, sha256sum, cut, chmod, chgrp và mv,
+  quyền sở hữu tệp thường và quyền ghi
+  thư mục cha. Không lưu qua symlink. Tài khoản chỉ có SFTP sẽ không đủ
+  quyền cho toàn bộ chức năng. App không tự nâng quyền.
+
+Giao diện và ảnh nền
+--------------------
+
+• File > Settings… hoặc Ctrl+Alt+S mở Settings. Mặc định Inter 13 px,
+  editor và terminal dùng JetBrains Mono NL 14 px. Cỡ chữ terminal đã lưu
+  từ bản trước được giữ nguyên. Fonts & Sizes cho phép chỉnh độc lập.
+• Appearance có Islands Dark, Midnight, Graphite, Islands Light, Glacier
+  và Parchment. Chọn mẫu rồi bấm Apply để áp dụng, hoặc OK để lưu và đóng.
+  Cancel bỏ phần thay đổi chưa Apply. Restore Defaults khôi phục các tùy
+  chọn giao diện, không xóa danh sách kết nối. Bấm OK để xác nhận.
+• Bấm Background Image… rồi Browse… hoặc nhập đường dẫn ảnh trên máy
+  và nhấn Enter. Chọn ảnh tối đa 32 MiB. Chỉnh độ mờ, chọn Cover, Fit,
+  Center hoặc Tile, chọn một trong chín vị trí rồi đánh dấu Editor,
+  Terminal và Empty frame tùy nhu cầu. Bấm Set Background rồi Apply hoặc
+  OK. Clear and Close bỏ ảnh trong bản nháp, sau đó cần Apply hoặc OK.
+  App lưu đường dẫn gốc. Khi chuyển máy hãy chọn lại ảnh nếu đường dẫn đổi.
+• Help > About Synora hiển thị phiên bản, mã bản dựng, ngày giờ UTC, kiến trúc,
+  compiler, thư viện, hệ điều hành và đồ họa. Copy and Close sao chép các
+  thông tin này. Help > Keyboard Shortcuts hoặc F1 mở riêng bảng phím tắt.
+
+Thanh trạng thái
+----------------
+
+Footer hiển thị máy, CPU và lịch sử ngắn, RAM dùng/tổng, tốc độ gửi/nhận,
+uptime, người dùng và tỷ lệ đã dùng trên ổ đĩa. Mẫu được lấy khoảng 3 giây
+một lần. CPU cần hai mẫu. Khi cửa sổ hẹp, một số chỉ số được ẩn.
+Với SSH và WSL, app đọc /proc, awk, df, id và hostname trên Linux.
+Nếu máy chủ chặn exec hoặc thiếu công cụ, số liệu có thể không hiện.
+Các số liệu mạng tính tổng các interface ngoài loopback, có thể bao gồm
+cả interface ảo. Dùng WSL sẽ thấy số liệu của môi trường Linux.
+
+Phím tắt
+--------
+
+Ctrl+Shift+N     Tạo session SSH
+Ctrl+Shift+T     Hiện danh sách Sessions
+F5               Quét lại distro WSL
+Ctrl+O           Mở thư mục trong session hiện tại
+Ctrl+Tab         Chuyển terminal
+Ctrl+Shift+W     Đóng session đang chọn
+Ctrl+Shift+E     Ẩn hoặc hiện sidebar
+Ctrl+S           Lưu tệp
+Ctrl+F           Tìm trong editor
+Ctrl+Z           Hoàn tác trong editor
+Ctrl+Shift+C     Sao chép vùng bôi đen trong terminal
+Ctrl+V           Dán vào vùng đang thao tác
+Ctrl+Shift+V     Dán vào terminal
+Ctrl+Alt+S       Mở Settings
+F1               Mở Keyboard Shortcuts
+Ctrl++ / Ctrl+-  Tăng hoặc giảm chữ trong terminal hoặc file đang xem
+Ctrl+=           Tăng cỡ chữ trên bàn phím có dấu + chung phím =
+Ctrl+0           Về 14 px cho vùng đang dùng, hoặc Fit cho ảnh
+                 Cỡ chữ editor và terminal được lưu độc lập.
+
+Giới hạn bản 0.4
+----------------
+
+Chưa có RDP, VNC, X server, X11 forwarding,
+SSH tunnel, jump host, agent forwarding, xác thực keyboard-interactive/MFA
+hay đồng bộ hàng loạt. Terminal hỗ trợ ANSI/VT100 và màu xterm nhưng chưa
+bao phủ mọi chế độ chuột, IME và mọi ứng dụng toàn màn hình.
+
+Bản phát hành đã được biên dịch chéo cho Windows x64. Kiểm thử giao diện
+GPUI, SSH, SFTP và thao tác lưu tệp được thực hiện trên Linux với máy chủ
+thử nghiệm cục bộ. Lệnh duyệt và lưu tệp đã được thử trên BusyBox 1.36.1.
+Phần gọi wsl.exe được mô phỏng khi thử giao diện.
+Chưa chạy trực tiếp EXE, WSL, trình đọc PDF hay trình phát media trên Windows.

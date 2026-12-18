@@ -1,0 +1,25 @@
+# Rust build output and packaged releases
+/target/
+/dist/
+/data/
+/Synora-data-backup/
+/vendor/
+
+# Local editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Logs, crash dumps and Rust backup files
+*.log
+*.pdb
+**/*.rs.bk
+
+# Patched/local sources under vendor are required by Cargo.toml,
+# so vendor must not be ignored.
